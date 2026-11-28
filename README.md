@@ -24,4 +24,4 @@ My stories, and no viral guarantee. Nobody can give you that. Your story does th
 ## Needs
 Node 18+, Python 3, ffmpeg, Google Chrome, `npm i three playwright-core`. Optional: ElevenLabs for the voice.
 
-Made by Creatorly · [YouTube video]([YOUTUBE LINK]) · if you want to join the community: [SKOOL LINK]
+Made by Creatorly · [YouTube video]([YOUTUBE LINK]) · if you want to join the community: https://www.skool.com/creatorlyai
