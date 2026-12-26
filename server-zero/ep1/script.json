@@ -1,0 +1,24 @@
+{
+ "title": "THE GAME THAT DOESN'T EXIST", "duration": 65,
+ "cast": {"narr": {"voice": "am_michael", "speed": 1.22}, "kai": {"voice": "am_michael", "speed": 1.05}, "admin": {"voice": "bm_george", "speed": 0.82}},
+ "lines": [
+  {"id": "n1", "who": "narr", "at": 0.0, "text": "I found a Roblox game that was deleted THREE YEARS AGO."},
+  {"id": "n2", "who": "narr", "after": 0.12, "text": "But somehow… someone was still playing it."},
+  {"id": "n3", "who": "narr", "at": 6.5, "text": "No loading screen. No music. Just a lobby built for thousands… and nobody in it."},
+  {"id": "n4", "who": "narr", "at": 11.9, "text": "One player online. But I had just joined. It should have said TWO."},
+  {"id": "n5", "who": "narr", "at": 16.9, "text": "Then the lights came on."},
+  {"id": "a1", "who": "admin", "at": 20.2, "text": "You finally came."},
+  {"id": "k1", "who": "kai", "at": 22.4, "text": "Do I know you?"},
+  {"id": "a2", "who": "admin", "at": 24.6, "text": "Not yet…"},
+  {"id": "a3", "who": "admin", "at": 26.3, "speed": 1.0, "text": "Kai."},
+  {"id": "n6", "who": "narr", "at": 28.0, "text": "I never told him my name."},
+  {"id": "n7", "who": "narr", "at": 30.4, "text": "One flicker… and he was gone."},
+  {"id": "n8", "who": "narr", "at": 33.2, "text": "And behind him was a door that wasn't there before."},
+  {"id": "n9", "who": "narr", "at": 37.4, "text": "Two minutes. Until WHAT?"},
+  {"id": "n10", "who": "narr", "at": 42.2, "text": "His footprints were still glowing. They went left."},
+  {"id": "n11", "who": "narr", "at": 46.0, "text": "On the right was an elevator. Sealed shut."},
+  {"id": "n12", "who": "narr", "at": 49.0, "text": "Then it opened. By itself."},
+  {"id": "n13", "who": "narr", "at": 51.8, "text": "Something inside moved… when I moved."},
+  {"id": "n14", "who": "narr", "at": 55.2, "text": "I had two choices. Follow the man who knew my name… or enter an elevator that wasn't even on the building plans."}
+ ]
+}
