@@ -16,6 +16,18 @@ from kokoro_onnx import Kokoro
 k = Kokoro(timed, os.path.join(M, 'voices-v1.0.bin'))
 S = json.load(open(os.path.join(ep, 'script.json')))
 os.makedirs(os.path.join(ep, 'build'), exist_ok=True)
+# performance styles; none of them changes the timing
+def shout(x, sr):                       # hoarse and pushed: more upper mids, hard drive
+    from scipy.signal import butter, sosfilt
+    x = x / np.max(np.abs(x)); x = x + 1.1 * sosfilt(butter(2, [1300, 4200], 'band', fs=sr, output='sos'), x)
+    return np.tanh(x * 3.2)
+def whisper(x, sr):                     # keep the shape of the sound, replace the vocal cords with breath
+    from scipy.signal import stft, istft, butter, sosfilt
+    n = 384; r = np.random.default_rng(3); f, t, Z = stft(x, sr, nperseg=n, noverlap=n * 3 // 4)
+    m = np.abs(Z); m = np.apply_along_axis(lambda c: np.convolve(c, np.hanning(7) / np.hanning(7).sum(), 'same'), 0, m)
+    y = istft(m * np.exp(2j * np.pi * r.random(Z.shape)), sr, nperseg=n, noverlap=n * 3 // 4)[1]; y = np.pad(y, (0, max(0, len(x) - len(y))))[:len(x)]
+    return sosfilt(butter(2, 500, 'high', fs=sr, output='sos'), y) + .06 * x / np.max(np.abs(x)) * np.max(np.abs(y))
+STYLE = {'normal': lambda x, sr: x, 'shout': shout, 'whisper': whisper}
 out, prev = [], 0
 for L in S['lines']:
     c = S['cast'][L['who']]
@@ -37,7 +49,7 @@ for L in S['lines']:
     if cur: groups.append(cur)
     assert len(groups) == len(words), (L['id'], len(groups), len(words), T[:3])
     e = np.where(np.abs(a) > .012)[0]; a0 = max(0, e[0] / sr - .01); a1 = min(len(a) / sr, e[-1] / sr + .06)
-    a = a[int(a0 * sr):int(a1 * sr)]; a = a / np.max(np.abs(a)) * .85
+    a = STYLE[L.get('style', 'normal')](a[int(a0 * sr):int(a1 * sr)], sr); a = a / np.max(np.abs(a)) * .85
     sf.write(os.path.join(ep, 'build', f"vo_{L['id']}.wav"), a, sr)
     dur = len(a) / sr
     W = [[w, round(max(0, g[0].start - a0), 3), round(min(dur, g[-1].end - a0), 3)] for w, g in zip(words, groups)]

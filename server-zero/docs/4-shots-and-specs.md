@@ -25,13 +25,40 @@
 | 53.7 | Kai sees it | Close-up |
 | 55.1 | Two routes, A and B | Symmetrical wide, slow push, freeze at 62.3 |
 
-## Planned shots, Episodes 2 to 5 (common parts; the branch openings are in the scripts)
+## Episode 2 shot list (from ep2/timeline.md, which has the exact cues)
+| Time | Shot | Camera and why |
+|---|---|---|
+| 0.0 | Eli slams the glass, cracks it | Extreme close-up, then a sudden pull back at 1.3: danger first |
+| 2.05 | The Administrator, right behind Kai | Whip pan right |
+| 4.1 | Kai turns, then his face | Looming two-shot, push in at 5.6 |
+| 7.0 | Cell, Kai, Administrator | Three-way shot: who stands where |
+| 9.4 | Eli points, Administrator answers | Through the glass, close-up at 11.0, over the shoulder at 13.9 |
+| 15.6 | ACCOUNT STATUS: DELETED | Close on the monitor, push on Kai at 16.5 |
+| 17.0 | The recording, 3 YEARS AGO | Slow push, Kai's eyes at 21.7 |
+| 23.2 | Eli, quiet, then the shout | Through the glass, hard cut at 25.1 |
+| 28.0 | Red, three locks | Wide |
+| 31.0 | CONTAINMENT PURGE, 00:20 at 28.0, 00:17 here | Fast push |
+| 33.5 | Fists on the glass | Eli's point of view |
+| 35.4 | "Leave him." Kai looks at both | Close, calm in red light |
+| 39.4 | Kai decides | Tight, heartbeat |
+| 43.6 | Kai runs | Tracking shot |
+| 45.9 | The button | Extreme close-up, slam at 46.1 |
+| 46.6 | The glass lifts, Kai catches Eli | Side view, slow motion 47.9 to 49.5 |
+| 49.5 | The three quiet lines | Close two-shot, alarm dead |
+| 53.2 | From behind the still Administrator: Kai and Eli on the floor | Wide, he watches |
+| 54.1 | Eli looks past Kai, whispers | Over the shoulder, extreme close-up at 55.9 |
+| 57.9 | Kai turns, COPY DETECTED | Locked camera from 59.0 |
+| 61.3 | Black, then WHO SHOULD I TRUST? | Cards at 62.1 and 62.5 |
+
+**The badge in Episode 2 is on the left of the picture when he faces the camera, in every shot.** It is a clue, not a
+mistake. Mirror his badge only, never the finished frame. His footprints do not glow.
+
+## Planned shots, Episodes 3 to 5 (common parts; the branch openings are in the scripts)
 | Ep | Shots in order |
 |---|---|
-| 2 | Aisle reveal (wide). Dolly between screens. Push to LAST SEEN: TOMORROW, hold. Kai's eyes (extreme close-up). Whip pan to the glass. Eli's palms (close). Administrator on a monitor. Red wide, door falling. Locked frame for the choice |
-| 3 | Slow orbit in the round room. Push to each monitor in turn. Kai's back, seen on the third monitor. Eli steps out of the dark (low angle). Doors left and right (pan). Hand near the handle (close). The other door opens (static) |
-| 4 | Vertical crane over the racks. Tracking between racks. The giant face, blinking with him. Administrator over the shoulder. Black for two seconds. Push to the single computer. Two buttons (extreme close-up). Hard cut |
-| 5 | Hand or shape (close). Hall coming apart (wide). Glasses off (close, hold). Wall lifts (wide, slow). Bedroom rebuilt from Ep 1's first frame. Slow orbit. The turn to camera (static) |
+| 3 | Slow orbit in the round room. Push to each monitor in turn. Kai's back, seen on the third monitor. Eli steps out of the dark (low angle), NAME: UNKNOWN beside him. The shutter window with the copy, one wall of screens with the real one, both badges in one frame (static, 2 s). Doors left and right (pan). Hand near the handle (close). The other door opens (static) |
+| 4 | Vertical crane over the racks, INPUT: OUTSIDE readable for 1 s. Tracking between racks. The giant face, blinking with him. Administrator (screen on A, over the shoulder on B). Black for two seconds. Open elevator (A only), push to the single computer. Two buttons (extreme close-up). Hard cut |
+| 5 | Hand or shape (close). Hall coming apart (wide). Glasses off (close, hold). Wall lifts (wide, slow). Kai sees his room (close). Bedroom rebuilt from Ep 1's first frame. The four choices on the monitor (push). Slow orbit. The turn to camera (static) |
 
 ## Camera rules
 Curious: slow moves. Discovery: a push, then hold. Fear: tighter lens and at most 0.035 units of handheld drift. Surprise:
@@ -41,7 +68,7 @@ left and right never swap.
 ## Animation rules
 Legs use two-bone inverse kinematics from distance walked, so planted feet don't slide on a straight path. Walking is
 about 2 steps a second, step length 0.4. Everyone breathes, shifts weight and blinks, except the Administrator, who is
-almost still and never blinks. Mouths follow the word timings. The head leads a turn and the chest follows at about a quarter.
+almost still and never blinks. His copy never blinks either, but it hurries. Mouths follow the word timings. The head leads a turn and the chest follows at about a quarter.
 
 ## Captions
 One word at a time, Poppins ExtraBold, white, thick black outline, centre at 67% of the height (y 1286), no animation.

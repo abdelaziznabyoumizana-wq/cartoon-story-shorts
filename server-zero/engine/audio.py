@@ -26,6 +26,27 @@ def whoosh(d): n = int(d * SR); p = np.arange(n) / n; return filt(nz(n), 'band',
 def heart(): t = T(.7); f = lambda s: np.sin(2 * np.pi * 52 * np.maximum(0, t - s)) * np.exp(-np.maximum(0, t - s) * 16) * (t >= s); return f(0) + .7 * f(.2)
 def rev(d): x = impact(50, d)[:int(d * SR)][::-1]; return x * np.linspace(0, 1, len(x)) ** 2
 def sting(): t = T(3); return sum(np.sin(2 * np.pi * f * t + 1.5 * np.sin(2 * np.pi * .8 * t)) for f in (233, 247, 370, 392)) * np.minimum(1, t / .02) * np.exp(-t * 1.3) * .2
+# laboratory (Episode 2)
+def modes(d, fs): t = T(d); return sum(a * np.sin(2 * np.pi * f * t + i) * np.exp(-t * k) for i, (f, a, k) in enumerate(fs))
+def lay(d, *parts):                                    # layers: (start, gain, sound)
+    x = np.zeros(int(d * SR))
+    for at, g, y in parts: i = int(at * SR); y = y[:len(x) - i]; x[i:i + len(y)] += g * y
+    return x
+def rattle(d=.35, rate=38): n = int(d * SR); u = np.arange(n) / SR; return filt(nz(n), 'band', [1100, 3800]) * np.maximum(0, np.sin(2 * np.pi * rate * u)) ** 6 * np.exp(-u * 11)
+def slam(ring=1): th = T(.5); return lay(1.3, (0, 1, np.tanh(2 * np.sin(2 * np.pi * np.cumsum(58 + 120 * np.exp(-th * 30)) / SR) * env(len(th), .0008, .1))), (0, .9, filt(nz(4800), 'low', 1600) * env(4800, .0004, .016)), (0, .3 * ring, modes(1.3, [(417, .8, 9), (893, .6, 10), (1530, .4, 13), (2410, .25, 18)])), (.02, .5 * ring, rattle()))
+def crack(): return lay(.9, *[(a, g, filt(nz(1900), 'high', 2200) * env(1900, .0003, .004) + .3 * modes(.0396, [(f, 1, 90)])[:1900]) for a, g, f in [(0, 1, 3100), (.028, .6, 4200), (.07, .8, 2700), (.105, .4, 5100), (.19, .45, 3600), (.31, .25, 4600)]], (0, .1, modes(.8, [(2950, 1, 9), (4410, .6, 13)])))
+def alarm(d=.95, f0=174, f1=262): n = int(d * SR); u = np.arange(n) / SR; ph = np.cumsum(f0 * (f1 / f0) ** np.minimum(1, u / d * 1.35)) / SR; x = sum(np.sin(2 * np.pi * h * ph + .3 * h) / h ** .8 for h in range(1, 8)); return filt(np.tanh(1.5 * x), 'low', 950, 3) * np.minimum(1, u / .05) * np.minimum(1, (d - u) / .12)
+def lock(low=50): c = clunk(); return lay(1.6, (0, .5, filt(nz(3800), 'band', [500, 2600]) * env(3800, .03, .02)), (.0, 1, impact(low, .5)), (.012, .9, c), (.13, .4, c), (.16, .25, modes(1.2, [(97, 1, 4), (221, .6, 6), (367, .4, 8)])))
+def button(): return lay(1.2, (0, 1, impact(55, .4)), (0, .9, click()), (.035, .8, clunk()), (.1, .3, click()))
+def steam(d): n = int(d * SR); u = np.arange(n) / SR; return filt(nz(n), 'band', [1700, 7500]) * np.minimum(1, u / .03) * (.25 + .75 * np.exp(-u * 3)) * np.minimum(1, (d - u) / .35)
+def lift(d): n = int(d * SR); u = np.arange(n) / SR; e = np.minimum(1, u / .1) * np.minimum(1, (d - u) / .12); return (filt(nz(n), 'band', [80, 480]) + .35 * np.sin(2 * np.pi * np.cumsum(62 + 40 * u / d) / SR) + .12 * filt(nz(n), 'band', [900, 1700]) * (1 + np.sin(2 * np.pi * 17 * u))) * e
+def catch(): n = int(.5 * SR); return lay(.7, (0, 1, filt(nz(n), 'low', 380) * env(n, .006, .06) * 3), (0, .8, np.sin(2 * np.pi * 64 * T(.5)) * env(n, .004, .09)), (.0, .35, filt(nz(n), 'band', [700, 2600]) * env(n, .03, .05)), (.17, .4, filt(nz(9600), 'low', 500) * env(9600, .01, .04) * 2))
+def cloth(d=.3): n = int(d * SR); return filt(nz(n), 'band', [500, 2400]) * np.sin(np.pi * np.arange(n) / n) ** 2 * (1 + .5 * np.sin(2 * np.pi * 23 * np.arange(n) / SR))
+def glitch(d): # held samples, coarse steps and jumping buzz
+    n = int(d * SR); k = int(.022 * SR); m = n // k + 1; f = R.choice([55, 82, 110, 440, 987, 1660], m).repeat(k)[:n]; h = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * .6 + filt(nz(n), 'low', 6000) * .5 * (R.random(m) > .4).repeat(k)[:n]
+    r = R.choice([1, 6, 14, 30], m).repeat(k)[:n]; i = np.arange(n); return np.round(h[i - i % r] * 5) / 5 * (R.random(m) > .12).repeat(k)[:n] * np.minimum(1, i / 40)
+def powerdown(d): n = int(d * SR); u = np.arange(n) / n; ph = np.cumsum(330 * (28 / 330) ** u ** .7) / SR; return filt(sum(np.sin(2 * np.pi * h * ph) / h for h in range(1, 6)), 'low', 1300) * (1 - u) ** 1.3 * np.minimum(1, u * 60)
+def drum(f=62, d=.3): t = T(d * 2.5); return np.tanh(1.8 * np.sin(2 * np.pi * np.cumsum(f + f * 1.6 * np.exp(-t * 32)) / SR) * env(len(t), .001, d / 2)) + .4 * filt(nz(len(t)), 'band', [250, 1500]) * env(len(t), .001, .018)
 FX = {k: v for k, v in globals().items() if callable(v)}
 def pan(x, p): return np.stack([x * np.cos((p + 1) * np.pi / 4), x * np.sin((p + 1) * np.pi / 4)]) * 1.2
 def put(bus, x, at, g): i = int(at * SR); x = x[:, :max(0, N - i)]; bus[:, i:i + x.shape[1]] += x * g
@@ -40,12 +61,18 @@ t = np.arange(N) / SR; bed = np.zeros((2, N))
 def air(lo, hi): return np.stack([filt(nz(N), 'band', [lo, hi]) for _ in (0, 1)])
 BEDS = {'pc': lambda: air(180, 900) * .05 + .03 * np.sin(2 * np.pi * 120 * t),
         'lobby': lambda: air(60, 420) * .12 * (1 + .5 * np.sin(2 * np.pi * .11 * t)) + .10 * np.sin(2 * np.pi * 41.2 * t + 2 * np.sin(2 * np.pi * .07 * t)),
-        'fork': lambda: air(90, 700) * .07 + .07 * np.sin(2 * np.pi * 50 * t) + .03 * np.sign(np.sin(2 * np.pi * 100 * t)) * (np.sin(2 * np.pi * .4 * t) > .3)}
+        'fork': lambda: air(90, 700) * .07 + .07 * np.sin(2 * np.pi * 50 * t) + .03 * np.sign(np.sin(2 * np.pi * 100 * t)) * (np.sin(2 * np.pi * .4 * t) > .3),
+        'lab': lambda: lab(), 'labred': lambda: lab() * (1 + .45 * np.sin(2 * np.pi * .9 * t)) + .10 * np.sin(2 * np.pi * 36.7 * t) * (.6 + .4 * np.sin(2 * np.pi * 1.8 * t)) + air(300, 1100) * .06 * np.maximum(0, np.sin(2 * np.pi * .9 * t)) ** 2}
+def lab():                                             # fans with a blade beat, mains hum, relays that chatter
+    x = air(70, 520) * .10 * (1 + .35 * np.sin(2 * np.pi * 8.7 * t) + .2 * np.sin(2 * np.pi * .19 * t)) + air(2200, 4200) * .008 + .06 * np.sin(2 * np.pi * 60 * t) + .022 * np.tanh(4 * np.sin(2 * np.pi * 120 * t)) + .05 * np.sin(2 * np.pi * 43.7 * t + np.sin(2 * np.pi * .09 * t))
+    for q in np.cumsum(R.uniform(.5, 2.6, int(DUR))):
+        for j in range(R.integers(1, 4)): put(x, pan(click(), R.uniform(-.8, .8)), min(q + j * .07, DUR - .1), .035)
+    return x
 for b in C['beds']: bed += gate(BEDS[b['bed']](), b['from'], b['to'], b.get('in', .4), b.get('out', .3)) * b.get('g', 1)
 # music: slow minor pads and a low pulse. chords: [from, to, [notes in Hz], pulses per second]
 mus = np.zeros((2, N))
-for a, b, notes, rate, g in C['music']:
-    n = int((b - a + 1.2) * SR); u = np.arange(n) / SR; e = np.minimum(1, u / .9) * np.clip((b - a + 1.2 - u) / 1.2, 0, 1)
+for a, b, notes, rate, g, *o in C['music']:           # optional sixth value: fade in, seconds
+    n = int((b - a + 1.2) * SR); u = np.arange(n) / SR; e = np.minimum(1, u / (o[0] if o else .9)) * np.clip((b - a + 1.2 - u) / 1.2, 0, 1)
     for c in (0, 1): mus[c, int(a * SR):int(a * SR) + n] += (sum(np.sin(2 * np.pi * f * (1 + (.0015 if c else -.0015)) * u + .9 * np.sin(2 * np.pi * f * 2 * u) * (.5 + .5 * np.sin(2 * np.pi * .13 * u))) for f in notes) / len(notes) * e * .22 * g)[:N - int(a * SR)]
     if rate:
         for q in np.arange(a, b, 1 / rate): x = np.sin(2 * np.pi * notes[0] / 2 * T(.34)) * env(int(.34 * SR), .006, .09); put(mus, pan(x, 0), q, .34 * g)
@@ -55,17 +82,24 @@ for l in L:
     x, r = sf.read(os.path.join(B, f"vo_{l['id']}.wav")); x = resample_poly(x, SR // 8000, r // 8000); x = filt(x, 'high', 75)
     x = np.tanh(x * 1.5) / np.tanh(1.5) / max(.05, np.sqrt(np.mean(x ** 2))) * .115
     if l['who'] == 'admin': d = int(.012 * SR); y = np.interp(np.arange(len(x)) * .985, np.arange(len(x)), x); x = x * .8 + np.pad(y, (d, 0))[:len(x)] * .45 + filt(x, 'low', 220) * .7
+    boxed = l['who'] == 'eli' and l['at'] < C.get('glass_until', 0)
+    if boxed:                                          # behind glass: dull, boxy, one short bounce, same loudness
+        q = np.sqrt(np.mean(x ** 2)); x = filt(x, 'low', 2600) + .12 * x + .35 * filt(x, 'band', [380, 900]); d = int(.013 * SR); x = x + .3 * np.pad(x, (d, 0))[:len(x)]; x *= q / np.sqrt(np.mean(x ** 2))
+    x = x * C.get('level', {}).get(l['id'], 1)
     x = pan(x, 0) / 1.2 * 1.414; put(vo, x, l['at'], 1)
-    sp, w = {'narr': ('room', .10), 'kai': ('hall', .16), 'admin': ('hall', .28)}[l['who']]; put(sends[sp], x, l['at'], w)
+    sp, w = {'narr': ('room', .10), 'kai': ('hall', .16), 'admin': ('hall', .28), 'eli': ('room', .20 if boxed else .04)}[l['who']]; put(sends[sp], x, l['at'], w)
     i = int(l['at'] * SR); act[i:i + x.shape[1]] = 1
 k = int(.18 * SR); duck = 1 - .55 * np.convolve(act, np.hanning(k) / np.hanning(k).sum(), 'same')
-for m in C.get('mute', []): g = 1 - np.clip(np.minimum((t - m[0]) / .04, (m[1] - t) / .06), 0, 1); bed *= g; mus *= g
+for m in C.get('mute', []): g = 1 - (1 - (m[2] if len(m) > 2 else 0)) * np.clip(np.minimum((t - m[0]) / .04, (m[1] - t) / .06), 0, 1); bed *= g; mus *= g
 fx = (dry * .5 + sum(wet(sends[k], k) for k in sends)) * .42 * (.35 + .65 * (duck - .45) / .55)
 fx = np.tanh(fx * 1.6) / 1.6; music = mus * 1.5 * duck; amb = bed * 1.3 * duck
+for a, b, f in C.get('muffle', []):                    # slow motion: everything but the voice goes under water
+    g = np.clip(np.minimum((t - a) / .12, (b - t) / .3), 0, 1); fx, music, amb = [x * (1 - g) + g * filt(x, 'low', f) for x in (fx, music, amb)]
 # balance check: what the ear hears (above 200 Hz), only while someone speaks
 hp = lambda x: np.sqrt(np.mean(filt(x, 'high', 200)[:, act > 0] ** 2)) + 1e-9
 print('voice above: ' + ', '.join(f'{n} {20 * np.log10(hp(vo) / hp(x)):.1f} dB' for n, x in [('effects', fx), ('music', music), ('ambience', amb), ('all three', fx + music + amb)]))
 mix = vo + fx + music + amb; mix = filt(mix, 'high', 28)
+for a, b in C.get('cut', []): mix *= np.clip(np.maximum((a - t) / .004, (t - b) / .002), 0, 1)  # hard cut to silence, tails too
 mix[:, -int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR)); raw = os.path.join(B, 'raw.wav'); out = os.path.join(B, 'mix.wav'); sf.write(raw, mix.T, SR, subtype='FLOAT')
 def measure(f): q = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', q)[-1]), re.findall(r'Peak:\s+(-?[\d.]+)', q)[-1]
 gain = -14 - measure(raw)[0]

@@ -1,0 +1,167 @@
+{
+ "title": "FLOOR -99",
+ "duration": 65,
+ "branch": "A: followed the Administrator",
+ "cast": {
+  "narr": {
+   "voice": "am_michael",
+   "speed": 1.25
+  },
+  "kai": {
+   "voice": "am_michael",
+   "speed": 1.05
+  },
+  "admin": {
+   "voice": "bm_george",
+   "speed": 0.95
+  },
+  "eli": {
+   "voice": "am_puck",
+   "speed": 1.15
+  }
+ },
+ "lines": [
+  {
+   "id": "e1",
+   "who": "eli",
+   "at": 0.0,
+   "speed": 1.12,
+   "style": "shout",
+   "gap": 0.05,
+   "text": "DON'T TRUST HIM! HE'S ALREADY REPLACED SOMEONE!"
+  },
+  {
+   "id": "n1",
+   "who": "narr",
+   "after": 0.1,
+   "text": "I followed the administrator underground. But his prisoner knew something I didn't."
+  },
+  {
+   "id": "n2",
+   "who": "narr",
+   "at": 7.0,
+   "text": "The administrator told me to ignore him. Then the prisoner said my username."
+  },
+  {
+   "id": "a1",
+   "who": "admin",
+   "after": 0.1,
+   "text": "He's lying. He's not supposed to be awake."
+  },
+  {
+   "id": "e2",
+   "who": "eli",
+   "after": 0.1,
+   "text": "kai_001. Your account was deleted three years ago.",
+   "say": {
+    "kai_001.": "Kai zero zero one."
+   },
+   "speed": 1.2
+  },
+  {
+   "id": "n3",
+   "who": "narr",
+   "at": 17.0,
+   "text": "I checked the screen. It showed my avatar, my username… and something even worse."
+  },
+  {
+   "id": "k1",
+   "who": "kai",
+   "after": 0.3,
+   "text": "How is that possible?"
+  },
+  {
+   "id": "e3",
+   "who": "eli",
+   "after": 0.2,
+   "speed": 1.05,
+   "text": "Because I remember when they created you."
+  },
+  {
+   "id": "a2",
+   "who": "admin",
+   "after": 0.12,
+   "speed": 1.15,
+   "style": "shout",
+   "text": "STEP AWAY FROM THE SCREEN!"
+  },
+  {
+   "id": "n4",
+   "who": "narr",
+   "at": 28.0,
+   "text": "Suddenly, the entire laboratory turned red. The administrator had activated the containment system."
+  },
+  {
+   "id": "e4",
+   "who": "eli",
+   "after": 0.2,
+   "speed": 0.95,
+   "style": "shout",
+   "gap": 0.08,
+   "text": "PLEASE! YOU HAVE TO GET ME OUT!"
+  },
+  {
+   "id": "a3",
+   "who": "admin",
+   "after": 0.2,
+   "speed": 0.9,
+   "text": "Leave him. He's just a copy."
+  },
+  {
+   "id": "n5",
+   "who": "narr",
+   "at": 39.4,
+   "text": "I had seconds to decide. I could leave him there… or risk everything to save him."
+  },
+  {
+   "id": "a4",
+   "who": "admin",
+   "speed": 1.2,
+   "style": "shout",
+   "gap": 0.05,
+   "text": "STOP! YOU DON'T KNOW WHAT HE IS!",
+   "at": 44.0
+  },
+  {
+   "id": "e5",
+   "who": "eli",
+   "at": 49.2,
+   "speed": 0.9,
+   "text": "You shouldn't have saved me."
+  },
+  {
+   "id": "k2",
+   "who": "kai",
+   "after": 0.15,
+   "text": "Who are you?",
+   "speed": 0.95
+  },
+  {
+   "id": "e6",
+   "who": "eli",
+   "after": 0.15,
+   "speed": 0.95,
+   "text": "I'm the reason you're still alive."
+  },
+  {
+   "id": "n6",
+   "who": "narr",
+   "at": 54.1,
+   "text": "But then he looked behind me and whispered…"
+  },
+  {
+   "id": "e7",
+   "who": "eli",
+   "after": 0.12,
+   "speed": 0.92,
+   "style": "whisper",
+   "text": "That's not the real administrator."
+  },
+  {
+   "id": "n7",
+   "who": "narr",
+   "at": 61.7,
+   "text": "Who should I trust?"
+  }
+ ]
+}

@@ -120,3 +120,9 @@ function big(s, x, y, size, { fill = '#fff', max = 860, line = .2, alpha = 1 } =
 function captions(t) { const c = CAP.find(c => t >= c.a - 1e-4 && t < c.b); if (c) big(c.w, W / 2, H * .67, 122); }
 // how far a speaker's mouth is open right now, from the word timings
 function mouth(t, who) { for (const L of window.LINES) if (L.who === who && t >= L.at && t <= L.at + L.dur) for (const [w, a, b] of L.words) if (t - L.at >= a && t - L.at <= b) { const n = Math.max(1, (w.match(/[aeiouy]+/gi) || [1]).length); return Math.abs(Math.sin((t - L.at - a) / (b - a) * Math.PI * n)) * .85 + .15; } return 0; }
+// a large answer card for the vote
+function voteCard(x, y, w, h, c, k, text, a, hot) {
+  if (a <= 0) return; const r = 36; out.save(); out.globalAlpha = a; out.fillStyle = 'rgba(10,14,24,.92)'; out.strokeStyle = c; out.lineWidth = hot ? 14 : 8; out.beginPath();
+  out.moveTo(x + r, y); out.arcTo(x + w, y, x + w, y + h, r); out.arcTo(x + w, y + h, x, y + h, r); out.arcTo(x, y + h, x, y, r); out.arcTo(x, y, x + w, y, r); out.closePath(); out.fill(); out.stroke(); out.restore();
+  big(k, x + 120, y + h / 2 + 8, 180, { fill: c, alpha: a, line: .1 }); text.forEach((s, i) => big(s, x + (w + 200) / 2, y + h / 2 + (i - (text.length - 1) / 2) * 88 + 4, 82, { max: w - 270, alpha: a, line: .12 }));
+}
