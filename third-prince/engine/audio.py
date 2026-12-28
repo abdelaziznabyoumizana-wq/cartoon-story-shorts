@@ -112,7 +112,7 @@ for l in L:
         q = np.sqrt(np.mean(x ** 2)); x = filt(x, 'low', 2600) + .12 * x + .35 * filt(x, 'band', [380, 900]); d = int(.013 * SR); x = x + .3 * np.pad(x, (d, 0))[:len(x)]; x *= q / np.sqrt(np.mean(x ** 2))
     x = x * C.get('level', {}).get(l['id'], 1)
     x = pan(x, 0) / 1.2 * 1.414; put(vo, x, l['at'], 1)
-    sp, w = {'narr': ('room', .05), 'hero': ('room', .10), 'king': ('hall', .30), 'prince1': ('hall', .20), 'servant': ('room', .16), 'kai': ('hall', .16), 'admin': ('hall', .28), 'eli': ('room', .20 if boxed else .04)}[l['who']]; put(sends[sp], x, l['at'], w)
+    sp, w = {'narr': ('room', .05), 'hero': ('room', .10), 'king': ('hall', .30), 'prince1': ('hall', .10), 'servant': ('room', .16), 'kai': ('hall', .16), 'admin': ('hall', .28), 'eli': ('room', .20 if boxed else .04)}[l['who']]; put(sends[sp], x, l['at'], w)
     i = int(l['at'] * SR); act[i:i + x.shape[1]] = 1
 k = int(.18 * SR); duck = 1 - .55 * np.convolve(act, np.hanning(k) / np.hanning(k).sum(), 'same')
 for m in C.get('mute', []): g = 1 - (1 - (m[2] if len(m) > 2 else 0)) * np.clip(np.minimum((t - m[0]) / .04, (m[1] - t) / .06), 0, 1); bed *= g; mus *= g

@@ -4,7 +4,7 @@ const worker = character(WORKER), prince = character(PRINCE), first = character(
 king.root.scale.setScalar(1.18); first.root.scale.setScalar(1.06); second.root.scale.setScalar(1.06);
 const ALL = [worker, prince, first, second, king, sA, sB, ...guards]; ALL.forEach(c => scene.add(c.root));
 const spears = [-2.75, 2.75].map((x, i) => { const s = spear(hall); s.position.set(x + (i ? .33 : -.33), 0, -4.2); return s; });
-const SMASH = 2.2, CROWN = 6.05, EYES = 7.35, CRACK = 41.9, SNAP = 42.9, FALL = 44.95, HIT = 46.5, BLACK = 62.45, TILT = 7;
+const SMASH = 2.2, CROWN = 6.0, EYES = 7.35, CRACK = 41.9, SNAP = 42.9, FALL = 44.95, HIT = 46.5, BLACK = 62.45, TILT = 7;
 const face3 = (x, z, tx, tz) => Math.atan2(tx - x, tz - z), D2 = Math.PI / 180;
 const puffS = new Puffs(site, 130, '#d9b98c', .5), puffH = new Puffs(hall, 240, '#a8926f', .3), chunkS = new Chunks(site, 46, '#94806a'), chunkH = new Chunks(hall, 90, '#b9a88c'), chunkC = new Chunks(hall, 26, '#c9b796');
 const FEAR = { hold: 1, brow: 1, tilt: 1.1, open: 1.3, pupil: .55, wide: .7 }, WOW = { hold: 1, brow: .9, tilt: .3, open: 1.25, pupil: .8 }, SMUG = { brow: .15, tilt: -.7, smile: .9, wide: .3 };
@@ -60,7 +60,7 @@ function actHall(t) {
   const m = mouth(t, 'hero'), km = mouth(t, 'king'), fm = mouth(t, 'prince1');
   // the third prince
   if (t < 44.2) {
-    const w = 5.2 * (.8 * L(16.2, 21, t) + .2 * ss(16.2, 21, t)), dn = pulse(21.2, 22.0, t, .22), sad = ss(29.5, 30.5, t) * (1 - ss(32.6, 33.2, t)), up = ss(32.6, 33.3, t) * (1 - ss(38.4, 38.8, t)), sm = ss(38.8, 39.4, t) * (1 - ss(CRACK, CRACK + .1, t)), al = ss(CRACK, CRACK + .12, t);
+    const w = 5.2 * (.8 * L(16.2, 21, t) + .2 * ss(16.2, 21, t)), dn = pulse(21.15, 22.1, t, .22), sad = ss(29.5, 30.5, t) * (1 - ss(32.6, 33.2, t)), up = ss(32.6, 33.3, t) * (1 - ss(38.4, 38.8, t)), sm = ss(38.8, 39.4, t) * (1 - ss(CRACK, CRACK + .1, t)), al = ss(CRACK, CRACK + .12, t);
     pose(prince, t, { x: 0, z: 3.0 - w, ry: Math.PI, dist: w, go: 1 - ss(20.5, 21, t), look: [lerp(t < 21 ? .5 * Math.sin((t - 16) * 1.5) : 0, -.55, Math.max(up * .8, al)), .55 * dn + .3 * sad - .5 * up - .5 * al], arms: [[.35 * dn, .28 * dn + .03, .5 * dn], [.35 * dn + 1.35 * sm, .28 * dn + .03, .5 * dn + 1.9 * sm]], tiltHead: .05 * sm,
       face: t > 42.95 ? { ...FEAR, tilt: -.3, brow: .5, mouth: Math.max(m, .3), gy: -.4 } : al > .5 ? { ...WOW, gy: -.6, mouth: .2 } : sm > .5 ? { hold: 1, brow: .25, tilt: -.5, open: .82, smile: 1.1, wide: .3, mouth: m * .5, gx: -.35 } : up > .5 ? { hold: 1, brow: .5, tilt: -.2, open: 1.12, gy: -.5, gx: -.3 } : { brow: .3 + .3 * sad, tilt: .9, open: 1 - .15 * sad, smile: -.5, gy: .5 * dn + .4 * sad, mouth: 0 } });
   } else if (t < 46.9) {
@@ -105,7 +105,7 @@ function world(t) {
   }
   if (t < EYES - .45) {
     set(limbo, 'limbo'); const r = L(2.75, 4.6, t), e = 1 - Math.pow(1 - r, 2.4), sw = ss(CROWN - .22, CROWN - .12, t), dy = t < CROWN ? 2.6 * (1 - Math.pow(L(CROWN - .42, CROWN, t), 2)) : .16 * Math.abs(Math.sin((t - CROWN) * 13)) * Math.exp(-(t - CROWN) * 6);
-    hatL.visible = sw < .5; hatL.position.set(lerp(-2.6, 0, e), .03 + .26 * Math.abs(Math.sin(e * 9)) * (1 - e), lerp(.9, 0, e)); hatL.rotation.set(0, (1 - e) * 5, (1 - e) * 5.5 + .1 * Math.sin(t * 9) * Math.exp(-(t - 4) * 2) * (t > 4)); crownL.visible = t > CROWN - .42; crownL.position.y = dy; crownL.rotation.y = 1.6 + (t - CROWN) * .9;
+    hatL.visible = sw < .5; hatL.position.set(lerp(-1.75, 0, e), .03 + .26 * Math.abs(Math.sin(e * 9)) * (1 - e), lerp(.9, 0, e)); hatL.rotation.set(0, (1 - e) * 5, (1 - e) * 5.5 + .1 * Math.sin(t * 9) * Math.exp(-(t - 4) * 2) * (t > 4)); crownL.visible = t > CROWN - .42; crownL.position.y = dy; crownL.rotation.y = 1.6 + (t - CROWN) * .9;
     const li = ss(2.55, 2.9, t), gd = ss(CROWN - .3, CROWN, t); limL.intensity = li * (2.6 + 2.2 * gd); limH.intensity = .22 * li + .2 * gd; limL.color.copy(col(gd > .5 ? '#ffdf9a' : '#f4f0e6')); limBeam.material.uniforms.k.value = (.25 + .5 * gd) * li;
     const p = ss(2.6, 6.9, t); cam(t, [lerp(.7, -.35, p), lerp(1.15, .95, p), lerp(3.6, 2.7, p)], [0, .42, 0], 46); return { fade: 1 - li, flash: .25 * pulse(CROWN, CROWN + .22, t, .05) + ss(EYES - .62, EYES - .45, t), bloom: .7 };
   }
@@ -127,19 +127,19 @@ function world(t) {
   }
   set(hall, 'hall'); hallState(t); actHall(t); show(prince, first, second, king, ...guards);
   const hide = (...c) => c.forEach(x => { x.root.visible = false; });
-  if (t < 19.0) { const p = ss(16.4, 19.4, t); cam(t, [0, lerp(2.5, 2.05, p), lerp(8.6, 6.0, p)], [0, lerp(3.0, 2.5, p), -10], 54); return { flash: .7 * (1 - ss(16.45, 16.8, t)) }; }
-  if (t < 20.45) { const p = ss(18.9, 20.7, t); hide(prince, guards[0]); cam(t, [lerp(-1.35, -1.6, p), lerp(.75, .95, p), lerp(-6.1, -6.3, p)], [-2.02, lerp(1.35, 1.6, p), -8.35], 46); return {}; }
-  if (t < 21.35) { const p = ss(20.4, 21.5, t); hide(prince, guards[0]); cam(t, [lerp(1.2, 1.45, p), lerp(.75, .95, p), lerp(-6.1, -6.3, p)], [1.86, lerp(1.35, 1.6, p), -8.35], 52); return {}; }
-  if (t < 22.1) { const p = L(21.35, 22.1, t); hide(...guards); cam(t, [.12, lerp(1.35, 1.2, p), -4.05], [0, lerp(1.1, .78, p), -2.2], 48); return {}; }
+  if (t < 18.78) { const p = ss(16.4, 19.4, t); cam(t, [0, lerp(2.5, 2.05, p), lerp(8.6, 6.0, p)], [0, lerp(3.0, 2.5, p), -10], 54); return { flash: .7 * (1 - ss(16.45, 16.8, t)) }; }
+  if (t < 19.95) { const p = ss(18.7, 20.1, t); hide(prince, guards[0]); cam(t, [lerp(-1.35, -1.6, p), lerp(.75, .95, p), lerp(-6.1, -6.3, p)], [-2.02, lerp(1.35, 1.6, p), -8.35], 46); return {}; }
+  if (t < 21.2) { const p = ss(19.9, 21.4, t); hide(prince, guards[0]); cam(t, [lerp(1.2, 1.45, p), lerp(.75, .95, p), lerp(-6.1, -6.3, p)], [1.86, lerp(1.35, 1.6, p), -8.35], 52); return {}; }
+  if (t < 22.1) { const p = L(21.2, 22.1, t); hide(...guards); cam(t, [.12, lerp(1.35, 1.2, p), -4.05], [0, lerp(1.1, .78, p), -2.2], 48); return {}; }
   if (t < 25.6) { const p = ss(21.9, 26, t); hide(prince, guards[0]); cam(t, [0, lerp(1.25, 1.75, p), lerp(-4.6, -7.9, p)], [0, lerp(2.15, 2.12, p), -10.1], 46); return {}; }
   if (t < 26.95) { const p = L(25.6, 26.95, t); hide(...guards); cam(t, [lerp(.16, .1, p), 1.36, lerp(-3.55, -3.4, p)], [0, 1.24, -2.2], 42); return {}; }
   if (t < 28.85) { const p = ss(26.9, 29, t); hide(prince, guards[0]); cam(t, [lerp(.4, .3, p), 1.66, lerp(-8.05, -8.4, p)], [0, 1.92, -10.1], 40); return {}; }
   if (t < 30.35) { const p = ss(28.8, 30.5, t); hide(prince, guards[0]); cam(t, [lerp(-1.5, -1.62, p), 1.72, lerp(-6.95, -7.15, p)], [-2.02, 1.78, -8.35], 42); return {}; }
   if (t < 31.7) { const p = L(30.35, 31.7, t); hide(prince, guards[0]); if (t < 31.05) cam(t, [1.5, 1.62, -6.75], [2.02, 1.66, -8.35], 44); else cam(t, [-1.45, 1.55, -6.5], [-2.02, 1.62, -8.35], 44); return {}; }
-  if (t < 33.3) { const p = ss(31.7, 33.5, t); hide(...guards); cam(t, [lerp(.1, .16, p), 1.3, lerp(-3.7, -3.45, p)], [0, 1.22, -2.2], 42); return {}; }
+  if (t < 33.3) { const p = ss(31.7, 33.5, t); hide(...guards); cam(t, [lerp(.1, .16, p), 1.22, lerp(-3.75, -3.5, p)], [0, lerp(.98, 1.12, p), -2.2], 44); return {}; }
   if (t < 35.35) { const p = ss(33.3, 35.5, t); hide(prince, ...guards); cam(t, [.1, 1.4, -2.0], [lerp(.4, 3.1, p), lerp(8.0, 4.9, p), lerp(-5.6, -5.4, p)], 58); return {}; }
-  if (t < 40.35) { const p = ss(38.6, 40.6, t); hide(...guards, first, second, king); cam(t, [lerp(-.55, -.32, p), 1.3, lerp(-3.7, -3.3, p)], [.02, 1.24, -2.2], 40); return { flash: .8 * (1 - ss(38.7, 38.95, t)) }; }
-  if (t < CRACK) { const p = L(40.35, CRACK, t); hide(prince, ...guards); cam(t, [.1, 1.45, lerp(1.6, 1.3, p)], [2.05, 5.0, -5.6], 64); return { ar: ss(40.4, 40.75, t) }; }
+  if (t < 40.1) { const p = ss(38.6, 40.6, t); hide(...guards, first, second, king); cam(t, [lerp(-.55, -.32, p), 1.3, lerp(-3.7, -3.3, p)], [.02, 1.24, -2.2], 40); return { flash: .8 * (1 - ss(38.7, 38.95, t)) }; }
+  if (t < CRACK) { const p = L(40.1, CRACK, t); hide(prince, ...guards); cam(t, [.1, 1.45, lerp(1.6, 1.3, p)], [2.05, 5.0, -5.6], 64); return { ar: ss(40.1, 40.3, t) }; }
   if (t < 42.35) { hide(prince, ...guards); const s = shake(t, CRACK, .06); cam(t, [2.2, 3.4, -2.9], [3.35, 3.7 + s * Math.sin(t * 90), -5.2], 48); return {}; }
   if (t < 42.9) { const s = shake(t, CRACK, .03); hide(prince, guards[0]); cam(t, [.25, 1.55, -8.7 + s], [0, 1.95 + s * Math.sin(t * 80), -10.05], 42); return {}; }
   if (t < 43.55) { const p = outQ(42.9, 43.2, t), s = shake(t, SNAP, .05); hide(prince, ...guards); cam(t, [-.3, 1.3, -3.2], [0, lerp(3.2, 5.2, p) + s * Math.sin(t * 85), CHZ], 58, { roll: .04 }); return {}; }
@@ -161,9 +161,9 @@ const pv = new THREE.Vector3(), scr2 = (x, y, z) => { pv.set(x, y, z).project(ca
 function engineer(a, t) {
   if (!a) return; const T = TILT * D2, base = scr2(COLX, .4, -5.2), top = scr2(COLX - Math.sin(T) * 7.3, 7.3 * Math.cos(T), -5.2), plumb = scr2(COLX, 7.3, -5.2), ch = scr2(CHX, CHY + 2, CHZ), roof = scr2(COLX - Math.sin(T) * 7.6, 8.4, -5.2);
   const ln = (p, q, c, w, d, k = 1) => { out.setLineDash(d || []); out.strokeStyle = c; out.lineWidth = w; out.beginPath(); out.moveTo(...p); out.lineTo(lerp(p[0], q[0], k), lerp(p[1], q[1], k)); out.stroke(); };
-  out.save(); out.globalAlpha = a; out.lineCap = 'round'; out.shadowColor = '#0af'; out.shadowBlur = 16; const k = ss(40.45, 40.9, t);
-  ln(base, plumb, '#ffffff', 7, [22, 18], k); ln(base, top, '#ff4a34', 11, null, k); ln(roof, ch, '#4be3ff', 8, [26, 16], ss(40.7, 41.1, t)); out.setLineDash([]); out.strokeStyle = '#4be3ff'; out.lineWidth = 8; out.beginPath(); out.ellipse(ch[0], ch[1] + 70, 150, 120, 0, 0, 6.283 * ss(40.95, 41.3, t)); out.stroke(); out.restore();
-  big(TILT + '° TILT', clamp(plumb[0] - 40, 260, 800), 660, 110, { fill: '#ff6a55', alpha: a * ss(40.7, 40.8, t), max: 420 }); big('OVERLOADED', 330, 420, 84, { fill: '#4be3ff', alpha: a * ss(41.1, 41.2, t), max: 440 });
+  out.save(); out.globalAlpha = a; out.lineCap = 'round'; out.shadowColor = '#0af'; out.shadowBlur = 16; const k = ss(40.12, 40.5, t);
+  ln(base, plumb, '#ffffff', 7, [22, 18], k); ln(base, top, '#ff4a34', 11, null, k); ln(roof, ch, '#4be3ff', 8, [26, 16], ss(40.4, 40.75, t)); out.setLineDash([]); out.strokeStyle = '#4be3ff'; out.lineWidth = 8; out.beginPath(); out.ellipse(ch[0], ch[1] + 70, 150, 120, 0, 0, 6.283 * ss(40.55, 40.9, t)); out.stroke(); out.restore();
+  big(TILT + '° TILT', clamp(plumb[0] - 40, 260, 800), 660, 110, { fill: '#ff6a55', alpha: a * ss(40.32, 40.42, t), max: 420 }); big('OVERLOADED', 330, 420, 84, { fill: '#4be3ff', alpha: a * ss(40.75, 40.85, t), max: 440 });
 }
 window.render = t => {
   if (t < SMASH || (t >= 2.55 && t < BLACK)) {

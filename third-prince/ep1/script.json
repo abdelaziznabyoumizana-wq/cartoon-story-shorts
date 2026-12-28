@@ -1,6 +1,6 @@
 {"title": "THE USELESS THIRD PRINCE, EPISODE 1: I WAS REBORN AS ROYALTY", "duration": 65, "lines": [
  {"id": "p0", "who": "hero", "at": 0.0, "file": "p0.mp3", "text": "WAIT… WHY IS THAT THING FALLING?!"},
- {"id": "n1", "who": "narr", "at": 2.7, "file": "n1.mp3", "text": "Yesterday, I was just a construction worker. Today… I'm royalty."},
+ {"id": "n1", "who": "narr", "at": 3.1, "file": "n1.mp3", "text": "Yesterday, I was just a construction worker. Today… I'm royalty."},
  {"id": "s1", "who": "servant", "at": 7.75, "file": "s1.wav", "text": "Your Highness! The Third Prince has awakened!"},
  {"id": "n2", "who": "narr", "at": 10.35, "file": "n2.mp3", "text": "Apparently, I had died and been reincarnated into the body of a prince."},
  {"id": "p1", "who": "hero", "at": 14.7, "file": "p1.mp3", "text": "Wait… I'm a prince?!"},
