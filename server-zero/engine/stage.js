@@ -86,7 +86,7 @@ const vig = document.createElement('canvas'); vig.width = 270; vig.height = 480;
 { const g = vig.getContext('2d'), r = g.createRadialGradient(135, 225, 110, 135, 240, 300); r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,8,.62)'); g.fillStyle = r; g.fillRect(0, 0, 270, 480); }
 const grain = document.createElement('canvas'); grain.width = grain.height = 512;
 { const g = grain.getContext('2d'), d = g.createImageData(512, 512); for (let i = 0; i < d.data.length; i += 4) { const v = 255 * hash(i * .37); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 13; } g.putImageData(d, 0, 0); }
-function film(t, { bloom = .55, glitch = 0, fade = 0, flash = 0 } = {}) {
+function film(t, { bloom = .55, glitch = 0, fade = 0, flash = 0, vg = 1 } = {}) {
   const live = floors.find(f => { let o = f; while (o) { if (!o.visible) return false; o = o.parent; } return true; });
   if (live) {
     mirrorCam.copy(camera); mirrorCam.up.set(0, 1, 0); mirrorCam.position.set(camera.position.x, -camera.position.y, camera.position.z); mirrorCam.lookAt(camT.x, -camT.y, camT.z); mirrorCam.updateMatrixWorld();
@@ -101,7 +101,7 @@ function film(t, { bloom = .55, glitch = 0, fade = 0, flash = 0 } = {}) {
   sg.globalCompositeOperation = 'multiply'; sg.drawImage(small, 0, 0); sg.drawImage(small, 0, 0);
   out.globalCompositeOperation = 'lighter'; out.imageSmoothingQuality = 'high';
   out.filter = 'blur(14px)'; out.globalAlpha = bloom; out.drawImage(small, 0, 0, W, H); out.filter = 'blur(48px)'; out.globalAlpha = bloom * .7; out.drawImage(small, 0, 0, W, H);
-  out.filter = 'none'; out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.drawImage(vig, 0, 0, W, H);
+  out.filter = 'none'; out.globalAlpha = 1; out.globalCompositeOperation = 'source-over'; out.globalAlpha = vg; out.drawImage(vig, 0, 0, W, H); out.globalAlpha = 1;
   const f = Math.round(t * 50), gx = Math.floor(hash(f) * 512), gy = Math.floor(hash(f + .5) * 512);
   for (let x = -gx; x < W; x += 512) for (let y = -gy; y < H; y += 512) out.drawImage(grain, x, y);
   if (fade > 0) { out.fillStyle = `rgba(0,0,0,${fade})`; out.fillRect(0, 0, W, H); }

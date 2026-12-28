@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Useless Third Prince, episode 1</title>
+<style>@font-face{font-family:Poppins;font-weight:800;src:url(../../server-zero/vendor/Poppins-ExtraBold.ttf)}html,body{margin:0;background:#000;height:100%}canvas{display:block;height:100vh;margin:auto}</style></head>
+<body><canvas id="out" width="1080" height="1920"></canvas>
+<script src="../../server-zero/vendor/three-r128.min.js"></script><script src="timing.js"></script>
+<script>document.fonts.load('800 40px Poppins').then(async()=>{const E='../../server-zero/engine/';for(const s of [E+'stage.js',E+'cast.js','../engine/royals.js','sets.js','scene.js'])await new Promise((r,x)=>{const e=document.createElement('script');e.src=s;e.onload=r;e.onerror=x;document.body.append(e)});window.ready=true;if(!navigator.webdriver){const t0=performance.now();(function f(n){render(((n-t0)/1000)%DURATION);requestAnimationFrame(f)})(t0)}})</script></body></html>

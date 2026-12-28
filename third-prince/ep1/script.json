@@ -1,0 +1,18 @@
+{"title": "THE USELESS THIRD PRINCE, EPISODE 1: I WAS REBORN AS ROYALTY", "duration": 65, "lines": [
+ {"id": "p0", "who": "hero", "at": 0.0, "file": "p0.mp3", "text": "WAIT… WHY IS THAT THING FALLING?!"},
+ {"id": "n1", "who": "narr", "at": 2.7, "file": "n1.mp3", "text": "Yesterday, I was just a construction worker. Today… I'm royalty."},
+ {"id": "s1", "who": "servant", "at": 7.75, "file": "s1.wav", "text": "Your Highness! The Third Prince has awakened!"},
+ {"id": "n2", "who": "narr", "at": 10.35, "file": "n2.mp3", "text": "Apparently, I had died and been reincarnated into the body of a prince."},
+ {"id": "p1", "who": "hero", "at": 14.7, "file": "p1.mp3", "text": "Wait… I'm a prince?!"},
+ {"id": "n3", "who": "narr", "at": 16.8, "file": "n3.mp3", "text": "But there was one problem. I wasn't the first prince. I wasn't even the second."},
+ {"id": "g1", "who": "king", "at": 21.95, "file": "g1.wav", "tempo": 1.07, "text": "You're the third son. You have no talent, no military achievements, and absolutely no chance of inheriting my throne."},
+ {"id": "f1", "who": "prince1", "at": 28.95, "file": "f1.wav", "text": "Perhaps he should become a royal gardener."},
+ {"id": "n4", "who": "narr", "at": 31.9, "file": "n4.mp3", "text": "They thought I was useless. But they forgot something."},
+ {"id": "n5", "who": "narr", "at": 35.4, "file": "n5.mp3", "text": "I spent my entire previous life building things."},
+ {"id": "p2", "who": "hero", "at": 38.9, "file": "p2.mp3", "text": "And this castle… is terribly designed."},
+ {"id": "p3", "who": "hero", "at": 43.6, "file": "p3.mp3", "text": "EVERYONE! MOVE AWAY FROM THE COLUMN!"},
+ {"id": "g2", "who": "king", "at": 49.75, "file": "g2.wav", "text": "How… did you know?"},
+ {"id": "n6", "who": "narr", "at": 51.6, "file": "n6.mp3", "text": "For the first time in my new life, everyone was looking at me."},
+ {"id": "g3", "who": "king", "at": 55.3, "file": "g3.wav", "tempo": 1.04, "text": "Third Prince… from today, you will oversee the reconstruction of this castle."},
+ {"id": "p4", "who": "hero", "at": 59.7, "file": "p4.mp3", "text": "Perfect. I'll start by rebuilding this entire kingdom."}
+]}
